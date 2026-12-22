@@ -1,0 +1,11 @@
+# Keep source tests and the local build instructions usable from the sdist.
+include config.example.toml Dockerfile .dockerignore
+include docker/bambu-studio/Dockerfile docker/bambu-studio/.dockerignore
+include constraints/ci-311.txt constraints/ci-312.txt
+include CONTRIBUTING.md SECURITY.md
+include tools/safe_sdist.py tools/release_check.py tools/check_isolation.py
+include tests/__init__.py tests/helpers.py
+prune p3d/live/vendor
+
+include NOTICE.md docs/*.md docs/images/make_readme_images.py
+include docs/images/assemble-before.png docs/images/assemble-after.png

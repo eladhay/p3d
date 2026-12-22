@@ -1,0 +1,24 @@
+# Copy to ~/.config/p3d/config.toml (or point P3D_CONFIG at it). Every key is optional.
+# The engine runs on Linux (x86_64 or arm64); no key points at a desktop application bundle.
+
+workspace_root = "~/3d"                    # the only tree external tools can see writable; cwd must be inside it
+
+# Native tools (Bambu Studio, OpenSCAD) run inside bubblewrap: no network, empty home, only the workspace
+# writable. "none" disables that explicitly; without bwrap, native runs are refused.
+sandbox = "auto"                           # auto | bwrap | none
+# tools_dir = "~/.local/share/p3d/tools"   # where `p3d setup` installs pinned, checksum-verified AppImages
+
+# Bambu Studio is used only to turn an engine-built project into G-code.
+bambu_runtime = "auto"                     # auto (native when installed, else container) | native | container
+# bambu_image = "p3d/bambu-studio:02.08.02.61"          # built from docker/bambu-studio
+# bambu_studio_bin = "/opt/bambu-studio/AppRun"         # only if not installed with `p3d setup bambu-studio`
+# hms_catalog_dir  = "~/.local/share/p3d/hms"           # default: the pinned install's resources/hms
+
+openscad_mode = "auto"                     # auto (pinned native install, else container) | native | container
+# docker_bin  = "/usr/bin/docker"          # optional: Docker Engine for the container alternatives
+# docker_host = "unix:///run/user/1000/docker.sock"     # only for rootless or remote Docker Engine
+
+# prusaslicer_bin   = "~/.local/opt/prusaslicer/AppRun" # optional secondary slicer (Linux AppImage)
+# automation_python = "~/.venvs/p3d/bin/python"         # interpreter that has cadquery / pymeshlab
+
+anthropic_model = "claude-sonnet-5-5"      # used only by `p3d agent`

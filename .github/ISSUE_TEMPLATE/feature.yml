@@ -1,0 +1,22 @@
+name: Suggest a change
+description: Propose an improvement using a fictional example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep this public description free of security reports, private project
+        details, attachments, models, screenshots, device data and AI links.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe your use case using generated geometry.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Offline acceptance test
+      description: Describe what a test should verify without a printer or external service.
+    validations:
+      required: true

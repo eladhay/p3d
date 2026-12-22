@@ -1,0 +1,31 @@
+name: Report a reproducible bug
+description: Describe an offline failure with a synthetic test case.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, use the private reporting form under Security.
+        Use plain text and generated geometry only. Omit attachments, screenshots,
+        logs, credentials, personal paths, orders, receipts, models, machine
+        identifiers, printer captures and AI session links.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Include p3d, Python and OS versions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal offline reproduction
+      description: Use basic shapes, relative paths and fictional values.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Summarize any errors in your own words.
+    validations:
+      required: true

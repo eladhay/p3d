@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "DEMO-SPACER",
+      "category": "spacer",
+      "description": "Fictional stand-off for the inventory tutorial",
+      "procurement": "shipped",
+      "ordered_quantity": 6,
+      "open_verification": "Count pieces on arrival and measure their outer diameter"
+    },
+    {
+      "id": "DEMO-PIN",
+      "category": "pin",
+      "description": "Fictional pin for the inventory tutorial",
+      "procurement": "delivered",
+      "ordered_quantity": 3,
+      "received_quantity": 3,
+      "use_evidence": "label_verified",
+      "open_verification": "Measure the diameter before designing a socket"
+    },
+    {
+      "id": "DEMO-GAUGE",
+      "category": "tool",
+      "description": "Fictional gauge for the inventory tutorial",
+      "procurement": "user_reported",
+      "provisional": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    env:
+      PYTHONNOUSERSITE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check tracked files before building
+        run: python -I tools/release_check.py
+      - name: Install sandbox prerequisites on this disposable VM
+        shell: bash
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends apparmor bubblewrap xvfb xauth
+          if ! /usr/bin/bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc true; then
+            # Scope the Ubuntu user namespace exception to the system bwrap binary.
+            test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+            sudo apparmor_parser -a <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile p3d-bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+            /usr/bin/bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc true
+          fi
+      - name: Build an sdist and its wheel using pinned dependencies
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          version=$(python -c 'import sys; print("%d%d" % sys.version_info[:2])')
+          python -m pip --isolated install --no-cache-dir --only-binary=:all: --require-hashes -r "constraints/ci-$version.txt"
+          python -m build --no-isolation
+          python -I tools/release_check.py dist/*.whl dist/*.tar.gz
+          python -m pip install --no-index --no-deps dist/*.whl
+          python -m pip check
+      - name: Require real sandbox isolation
+        run: python -m tools.check_isolation
+      - name: Run regression suite and check installed CLI
+        run: |
+          python -m unittest discover -s tests -t . -v
+          cd "$RUNNER_TEMP"
+          p3d tool-report
+      - name: Build and test offline engine image
+        if: matrix.python == '3.12'
+        run: |
+          docker build -t p3d-offline .
+          docker run --rm --network none --cap-drop ALL p3d-offline tool-report

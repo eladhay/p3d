@@ -1,0 +1,260 @@
+{
+  "source": "SKILL.local-3d-printing.md",
+  "learned_defaults": [
+    {
+      "id": "LD-01",
+      "tags": [
+        "fit",
+        "process"
+      ],
+      "text": "Distinguish an orientation illustration from a synchronized clearance model. Preserve an approved illustration unless the user asks to change it."
+    },
+    {
+      "id": "LD-02",
+      "tags": [
+        "process"
+      ],
+      "text": "For a targeted revert or geometry adjustment, modify only the requested component."
+    },
+    {
+      "id": "LD-03",
+      "tags": [
+        "multicolor",
+        "slicing",
+        "mesh"
+      ],
+      "text": "For mesh-only Bambu edits, preserve project, filament, slicing, and cut metadata byte-for-byte where possible."
+    },
+    {
+      "id": "LD-04",
+      "tags": [
+        "assembly",
+        "multicolor"
+      ],
+      "text": "Keep a multicolor assembly as one multipart object rather than Boolean-unioning color regions."
+    },
+    {
+      "id": "LD-05",
+      "tags": [
+        "multicolor",
+        "slicing",
+        "mesh",
+        "process"
+      ],
+      "text": "Treat a creator-supplied project as the process control. Retain the current printer, nozzle, plate, and filament profiles, but revalidate model-specific surface, detail, shell, infill, speed, and mesh-resolution choices against the production orientation before porting them. Orientation changes can turn surface-detail choices into pathological internal paths. Document every retained or changed choice and never mistake unused multicolor/tower fields on separate single-color source plates for proven creator intent."
+    },
+    {
+      "id": "LD-06",
+      "tags": [
+        "assembly"
+      ],
+      "text": "Treat saved assembly maps and exploded poses as clues, not proof of flush placement. Use the saved-offset consistency test, then match connector geometry and actual mating surfaces."
+    },
+    {
+      "id": "LD-07",
+      "tags": [
+        "assembly",
+        "inventory"
+      ],
+      "text": "Assemble in dependency order with stage gates: accept an anchored parent and its joint before solving attached children, collapse each accepted parent-child joint into a rigid subassembly, and preserve its internal transforms while matching the next receiver."
+    },
+    {
+      "id": "LD-08",
+      "tags": [
+        "assembly",
+        "process"
+      ],
+      "text": "For plates, caps, masks, and other parts that cover a hollow receiver, require the intended decorative face to occlude the complete opening with controlled overlap behind the receiver rim. Contact, center alignment, or sidewall proximity alone is not sufficient."
+    },
+    {
+      "id": "LD-09",
+      "tags": [
+        "assembly",
+        "slicing",
+        "mesh",
+        "process"
+      ],
+      "text": "For a rigid one-print conversion, prove visible-seam quality, structural connectivity, and support reliability separately. Preserve the visible boundary while adding hidden backing flanges, tongues, sockets, or underlaps that create continuous sliced paths. Do not call an assembly one-piece or watertight when connectivity depends only on a repair inference plus a successful slice."
+    },
+    {
+      "id": "LD-10",
+      "tags": [
+        "assembly",
+        "slicing",
+        "process"
+      ],
+      "text": "Keep parts in their creator-saved body frame when that frame is supported by matching cuts or connectors; do not flip parts merely because one view looks surprising."
+    },
+    {
+      "id": "LD-11",
+      "tags": [
+        "multicolor",
+        "fit",
+        "mesh",
+        "process"
+      ],
+      "text": "Verify that any external reference, online profile, or alternate 3MF is the exact same model before borrowing transforms, dimensions, or colors."
+    },
+    {
+      "id": "LD-12",
+      "tags": [
+        "multicolor",
+        "inventory",
+        "process"
+      ],
+      "text": "Use recent, independently verified stock and routing information. A saved filament configuration cannot establish what is loaded. If equivalent spools satisfy the same logical role and verified material, color, condition and quantity requirements, a depleted spool can be paired with a compatible reserve. Keep unknown feed paths, refill behavior and nozzle mappings explicit. The offline engine cannot query devices."
+    },
+    {
+      "id": "LD-13",
+      "tags": [
+        "multicolor",
+        "slicing"
+      ],
+      "text": "Never introduce a logical color into support, infill, brim, purge structures, or permanent geometry solely to consume a depleted spool. Apply partial-spool-first only among already-required equivalent physical sources for the same logical material role; print integrity, support simplicity, and transition count take priority."
+    },
+    {
+      "id": "LD-14",
+      "tags": [
+        "assembly",
+        "fit",
+        "inventory"
+      ],
+      "text": "Track procurement state, available quantity and fit evidence separately. Ordered and shipped items count as zero verified stock. Check measurements for critical interfaces. Reserve verified stock against the bill of materials and record consumed, damaged and scrapped units."
+    },
+    {
+      "id": "LD-15",
+      "tags": [
+        "fit",
+        "functional"
+      ],
+      "text": "Separate scalable decorative geometry from fixed functional interfaces. Do not globally scale holes, adapters, tabs, keyed recesses, mounting patterns, or required clearances unless that is explicitly intended."
+    },
+    {
+      "id": "LD-16",
+      "tags": [
+        "slicing",
+        "fit"
+      ],
+      "text": "Preserving saved slicer settings does not mean recommending them unchanged. Re-evaluate wall count, infill, supports, layer height, and material after a large scale or structural change."
+    },
+    {
+      "id": "LD-17",
+      "tags": [
+        "fit",
+        "process"
+      ],
+      "text": "Do not prescribe dedicated calibration coupons by default. Learn dimensional and fit corrections from parts the user already intended to print. If an interface-only test would materially reduce the risk or waste of a consequential part, explain the reason and obtain approval before adding that print."
+    },
+    {
+      "id": "LD-18",
+      "tags": [
+        "fit",
+        "process"
+      ],
+      "text": "Let successful physical test prints override inferred fit assumptions, preserve the last working version, and change only the newly identified control feature."
+    },
+    {
+      "id": "LD-19",
+      "tags": [
+        "assembly",
+        "fit",
+        "functional",
+        "process"
+      ],
+      "text": "Give the user's actual controlling measurement a named parameter. Prefer the smallest direct geometry change and do not sacrifice hook, wall, or connector strength merely to hit a secondary overall dimension exactly."
+    },
+    {
+      "id": "LD-20",
+      "tags": [
+        "multicolor",
+        "slicing",
+        "functional"
+      ],
+      "text": "Check thin features against nozzle width, line width, layer height, and the sliced toolpath. CAD presence alone does not prove printability."
+    },
+    {
+      "id": "LD-21",
+      "tags": [
+        "slicing",
+        "fit"
+      ],
+      "text": "Build a tolerance stack before fit-critical modeling: measured object, measurement uncertainty, intended clearance or interference, printer/process bias, material behavior, and post-processing allowance. State whether each allowance changes the CAD geometry, slicer compensation, or neither; never apply the same compensation twice."
+    },
+    {
+      "id": "LD-22",
+      "tags": [
+        "multicolor",
+        "slicing",
+        "fit"
+      ],
+      "text": "Use measured process bias and verified shrinkage data for the selected material when available. Account for any existing slicer or profile compensation. Label uncertainty when there is no reliable evidence. Never apply the same correction twice."
+    },
+    {
+      "id": "LD-23",
+      "tags": [
+        "mesh",
+        "decoration"
+      ],
+      "text": "For logos, paint, and shallow relief, follow the receiving model's actual contours and molded boundaries. Do not substitute a projected graphic when the request targets an existing recessed or raised surface."
+    },
+    {
+      "id": "LD-24",
+      "tags": [
+        "fit",
+        "functional"
+      ],
+      "text": "For functional mounts, trace the load path and account for vibration, temperature, positive retention, cable or PTFE routes, moving clearances, and service access."
+    },
+    {
+      "id": "LD-25",
+      "tags": [
+        "general"
+      ],
+      "text": "If visual evidence is weak, add numerical proximity, cross-section, or layer-preview evidence before accepting the result."
+    },
+    {
+      "id": "LD-26",
+      "tags": [
+        "mesh"
+      ],
+      "text": "Never repair a mesh automatically. Diagnose first, distinguish source-inherited defects from edit-created defects, preserve a copy, repair only when required, and re-run the complete comparison afterward."
+    }
+  ],
+  "verification_ladder": [
+    {
+      "level": 1,
+      "name": "Freshness",
+      "text": "source timestamp, size, and SHA-256 are tied to the file actually edited."
+    },
+    {
+      "level": 2,
+      "name": "Dimensions",
+      "text": "report overall outer X/Y/Z, every fit-relevant inner X/Y/Z or diameter/depth, wall and mating-feature thicknesses, bounds, volume, part count, and expected cross-sections or clearances. Separate user-measured values, derived values, nominal CAD dimensions, and predicted as-printed dimensions."
+    },
+    {
+      "level": 3,
+      "name": "Topology",
+      "text": "watertightness, winding, positive volume, degenerate faces, duplicate faces, and disconnected bodies are checked."
+    },
+    {
+      "level": 4,
+      "name": "Change scope",
+      "text": "compare topology, vertices, archive members, and protected metadata to prove unrelated content stayed stable."
+    },
+    {
+      "level": 5,
+      "name": "Fit and visuals",
+      "text": "inspect front, rear, left, right, top, bottom, and isometric views. Measure mating-surface contact and gaps; do not rely on centers or a single screenshot."
+    },
+    {
+      "level": 6,
+      "name": "Layer behavior",
+      "text": "measure actual horizontal bed-contact area and inspect the first deposited layers for every model volume; a bounding-box minimum at Z=0 is not bed support. Inspect first-supported layers, floating islands, thin-feature continuity, opposite-side breakthrough, walls, top/bottom closure, supports, and wipe-tower placement. Treat every support-dependent feature as a load path from bed contact through base, trunk/branch, interface, and model contact; identify whether one failed support would orphan a model feature. For highly textured geometry or a changed orientation, compare path complexity with the source control and investigate excessive microsegments in internal solid and sparse infill as well as surface walls. Check layer-height quantization in Z and line-width or wall-count quantization in X/Y where they can change fit, strength, or feature survival. A warning-free slice does not prove support stability."
+    },
+    {
+      "level": 7,
+      "name": "Native application",
+      "text": "Inspect native Bambu Studio information. With suitable printer settings, run an isolated slice, inspect result.json, verify the final package and effective settings with p3d gcode-report, and review critical layers. Compare warnings, tool activations, process changes, purge overhead, time and material against a control when available. Bind the record to one artifact hash and identify any missing evidence."
+    }
+  ]
+}

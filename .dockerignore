@@ -1,0 +1,4 @@
+**
+!constraints/ci-312.txt
+!tools/release_check.py
+!dist/p3d-*.whl

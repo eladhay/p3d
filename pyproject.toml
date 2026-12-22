@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p3d"
+version = "0.2.0"
+description = "Self-contained engine for local 3D modeling, verification and Bambu print preparation"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "pillow>=10"]
+
+[project.optional-dependencies]
+agent = ["anthropic>=0.40"]
+corroborate = ["trimesh>=4.0", "pymeshlab"]
+cad = ["cadquery"]
+
+[project.scripts]
+p3d = "p3d.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.cmdclass]
+sdist = "tools.safe_sdist.SafeSdist"
+
+[tool.setuptools.packages.find]
+include = ["p3d", "p3d.*"]
+exclude = ["p3d.live.vendor", "p3d.live.vendor.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+p3d = [
+    "inventory/inventory.json",
+    "inventory/example.json",
+    "knowledge/data/rules.json",
+    "knowledge/data/SKILL.bambu-safe-print.md",
+    "knowledge/data/SKILL.local-3d-printing.md",
+    "knowledge/data/agent-privacy.md",
+    "knowledge/data/automation-toolchain.md",
+    "knowledge/data/bambu-3mf.md",
+    "knowledge/data/component-inventory.md",
+    "knowledge/data/design-and-modification.md",
+    "knowledge/data/geometry-verification.md",
+    "knowledge/data/headless-bambu-evidence.md",
+    "knowledge/data/preflight-record.md",
+]
