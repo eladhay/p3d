@@ -28,7 +28,7 @@ MAX_ENTRIES = 1024
 APPROVED = {
     "p3d/inventory/inventory.json": "bcedc7da27dca581475b9342c5e857428e8fac347fbab59c5a048fdb1b3e8f0d",
     "p3d/inventory/example.json": "c74471ea515948b0a3303f22eb279e4a054ed16fb1681c4563a097a78983a295",
-    "p3d/knowledge/data/component-inventory.md": "e1f910498f33ddb6700e632625afee47985e2ebd87139e381626584d2f1e40ff",
+    "p3d/knowledge/data/component-inventory.md": "3e5a4bbd2c32ba0117b3792ece084e6beb3d68caaaed7307a9e5a8f3addded86",
 }
 IMAGES = {
     "docs/images/assemble-before.png": "277df0cd339ca68219840f580758b15892db1a02c853841bf6dcab6fffeec068",

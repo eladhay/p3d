@@ -1,0 +1,10 @@
+# Historical optional tool versions, distinct from the active CI locks.
+# These seven constraints are not a complete install or a security endorsement.
+# See docs/OPTIONAL_DEPENDENCIES.md before comparing environments.
+numpy==2.5.2; python_version >= "3.12"
+scipy==1.18.1; python_version >= "3.12"
+matplotlib==3.11.1; python_version >= "3.12"
+trimesh==4.12.2
+cadquery==2.6.1
+cadquery-ocp==7.8.1.1.post1
+pymeshlab==2025.7.post1

@@ -10,18 +10,18 @@ DATA = Path(__file__).with_name("data")
 # Review changed references before updating their SHA-256 values. Never send a local
 # replacement to the optional model simply because it uses a familiar filename.
 DOCUMENTS = {
-    "SKILL.bambu-safe-print.md": "f113ddc867fe6da4e3e3707b38319bf1c8cef9032af54b19bd236984f5a44941",
-    "SKILL.local-3d-printing.md": "5d5ff84c5d9a04bf114ee98e48799b3b69e8448784c0aa3ebad2b2e3844ae079",
+    "SKILL.bambu-safe-print.md": "f1b065c4ced44646be8cfb38da99dfa3c285f21e6708c9b587025b5e0406aa31",
+    "SKILL.local-3d-printing.md": "4a0b1e1ff51beb7957b0e437db589fd60eb14389058efe05641bc023611eb067",
     "agent-privacy.md": "a43a5a22231da3da21a0554d3e8c4cb262851e0e0b729b61678ed0937c3b22f1",
-    "automation-toolchain.md": "904a68daa81286002f0bc2bcfec4edb00243c6103f8a60cd303f6ff7db4e8834",
-    "bambu-3mf.md": "5e1d501a3a04bf0b13ac795b0fd8af29a36126e3502a70bd68356c76a8c4167f",
-    "component-inventory.md": "e1f910498f33ddb6700e632625afee47985e2ebd87139e381626584d2f1e40ff",
-    "design-and-modification.md": "9dd2416b1febb69fc67a6b14e9fd5b9768b2d08f4e1ef572dda94cefa8069475",
-    "geometry-verification.md": "f0adc9f55b5e7f6ce69504c1da12500b30c9cae50c1af16082e90ed89184306b",
-    "headless-bambu-evidence.md": "feed9ca60fbfe6a5bada17c8a91d8318cb56e73d356dfbc87e15d74ea6837a90",
-    "preflight-record.md": "05c345f154e75a0426ea349ceb43fe83172948d6253908a77c71a471767b3b14",
+    "automation-toolchain.md": "2e1cdc5058a7a9e02b7ab3ab7711cc867f7891b9cbfbaa571b4ebd4a54de5dc3",
+    "bambu-3mf.md": "9d2c3dd1bce8b83950b90bdb32c2983eb91b7b1323a822eef2796a350ea6ef9e",
+    "component-inventory.md": "3e5a4bbd2c32ba0117b3792ece084e6beb3d68caaaed7307a9e5a8f3addded86",
+    "design-and-modification.md": "3d34034384975ffdbe85f62cb9c99623351661884afad4c8cd0de92084170832",
+    "geometry-verification.md": "95ccc69de5155cc8c6ec50e33d1466665b23269c308000b8ac5c00d2d1169d75",
+    "headless-bambu-evidence.md": "af8096b4392a2b8eb4ef7ecb57f106a27daf84bccd8837ce2f2d2df1d004f3f8",
+    "preflight-record.md": "5cb1d336e0f6f6bd8cefbd092ba3deeaa72ed00768f37160dad4aeffd3414162",
 }
-RULES_SHA256 = "3be21b732d8e636d97c8305d4d94030bd920124e12d512a37ad5606c5f91d6eb"
+RULES_SHA256 = "3c3970f5063ea4441d5863bb82ae5aa2da8f56c667067fdc693de1b23e7a9a84"
 TOPICS = ("assembly", "multicolor", "slicing", "fit", "inventory", "mesh", "decoration", "functional", "process", "general")
 
 

@@ -343,7 +343,10 @@ For a plate-layout project with one model volume per object and no saved arrange
 The result is accepted only when the contact graph is connected, every outlier is solved and the audit is clean;
 otherwise the assembly-graph stage runs, rooted on the largest part (recorded source frames can be export batches
 turned against each other, such as a figure's legs exported upside down under its base, so they root nothing).
-A low registration residual can still leave a piece on the wrong side of a socket. Check penetration and connectivity independently.
+A low registration residual can still leave a piece on the wrong side of a socket.
+Compare a host with and without a negative volume in the [worked case study](ASSEMBLY_CASE_STUDY.md).
+Measure penetration and connectivity independently. A part near an import's origin
+can be a separately exported insert. One misplaced parent can also strand its dependents.
 
 ## How contacts are judged
 
@@ -853,7 +856,20 @@ The split groups faces in one sort. To measure how much of a pocket the other pi
 occupy, the engine compares the parity of the whole mesh with that of the current piece.
 It builds one inside test for the whole and one per piece, using a grid fitted to the
 triangles (`inside.fitted_cell`). Very dense meshes and many similar parts can still
-exceed a practical memory or time budget. See [the regression plan](ROADMAP.md).
+exceed a practical memory or time budget.
+
+For a mesh with many disconnected pieces, scanning the full face array for every
+label repeats the same work. Unused vertices can also create empty labels.
+Sorting the labelled faces once and remapping vertices bounds each subsequent
+operation by the size of its piece. Building a separate triangle index of every
+piece's siblings would retain almost the whole part once per piece. The parity
+comparison avoids that duplication. A fixed cell on a densely triangulated face
+can still leave a ray testing many triangles per cell, which is why grid size matters.
+
+When comparing changes, use the same input, settings and caches. Record triangle and
+piece counts, peak memory above the loaded mesh, elapsed time per stage and any
+partial result. Compare the actual placement and contact results as well as speed.
+See [the regression plan](ROADMAP.md).
 
 ## Layer analysis (`p3d layers`)
 
@@ -871,4 +887,6 @@ to change the raster size (default 0.2 mm).
 
 ## Worked example
 
-Build and inspect [a synthetic disc and peg](ASSEMBLY_EXAMPLE.md).
+Build and inspect [a synthetic disc and peg](ASSEMBLY_EXAMPLE.md). Then compare
+the four controlled placements in the [assembly case study](ASSEMBLY_CASE_STUDY.md).
+The same transform can produce a correct seat or complete burial, depending on the cutter.

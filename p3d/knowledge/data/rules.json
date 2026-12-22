@@ -102,7 +102,7 @@
         "inventory",
         "process"
       ],
-      "text": "Use recent, independently verified stock and routing information. A saved filament configuration cannot establish what is loaded. If equivalent spools satisfy the same logical role and verified material, color, condition and quantity requirements, a depleted spool can be paired with a compatible reserve. Keep unknown feed paths, refill behavior and nozzle mappings explicit. The offline engine cannot query devices."
+      "text": "When recommending a model or color plan from currently available filament, cross-check recent, independently verified stock and routing evidence. Among compatible identical sources, prefer the most depleted verified spool as primary with an identical Auto Refill reserve when the brand, material, profile, color, nozzle route, condition and combined quantity meet the requirement. Treat a configured external-spool entry as unconfirmed without direct feed-path evidence. A configured mapping cannot establish the exact installed nozzle route. Report absent or conflicting evidence."
     },
     {
       "id": "LD-13",
@@ -119,7 +119,7 @@
         "fit",
         "inventory"
       ],
-      "text": "Track procurement state, available quantity and fit evidence separately. Ordered and shipped items count as zero verified stock. Check measurements for critical interfaces. Reserve verified stock against the bill of materials and record consumed, damaged and scrapped units."
+      "text": "Keep procurement state, current available quantity and fit or use evidence separate. Ordered and shipped items count as zero verified stock. Reserve verified stock against the model BOM before promising an assembled outcome, and subtract consumed, damaged or scrapped parts after assembly. An order or shipment cannot establish arrival or suitability. Verify critical dimensions and the intended function separately."
     },
     {
       "id": "LD-15",
@@ -187,7 +187,7 @@
         "slicing",
         "fit"
       ],
-      "text": "Use measured process bias and verified shrinkage data for the selected material when available. Account for any existing slicer or profile compensation. Label uncertainty when there is no reliable evidence. Never apply the same correction twice."
+      "text": "Use measured process bias when available. If using a zero allowance as a baseline, label the remaining uncertainty. Use verified shrinkage or expansion data for the exact material and account for any compensation already present in the slicer or filament profile. Never invent a generic percentage or apply compensation twice. Refine future decisions from physical results for the intended parts."
     },
     {
       "id": "LD-23",
@@ -254,7 +254,7 @@
     {
       "level": 7,
       "name": "Native application",
-      "text": "Inspect native Bambu Studio information. With suitable printer settings, run an isolated slice, inspect result.json, verify the final package and effective settings with p3d gcode-report, and review critical layers. Compare warnings, tool activations, process changes, purge overhead, time and material against a control when available. Bind the record to one artifact hash and identify any missing evidence."
+      "text": "Run the Bambu Studio information check. For a project with embedded or explicitly supplied printer settings, also run an isolated slice for the intended plates. Inspect `result.json`, the exact final `.gcode.3mf` when available, the embedded G-code `CONFIG_BLOCK`, rendered critical layers, active filaments, warnings, purge and color-change implications, logical material activations, and main versus auxiliary time and mass. When a creator project has usable process settings, slice or inventory it as the control and document every model-specific setting intentionally retained or changed. Bind the review to one final package hash and assert outcome-controlling effective settings with `p3d gcode-report`. Record absent or contradictory fields as unresolved."
     }
   ]
 }
