@@ -65,8 +65,6 @@ in a dedicated environment, with access limited to the project. Keep secrets out
 - Use synthetic reproductions for [contributions](CONTRIBUTING.md). Follow the [private reporting
   guidance](SECURITY.md) for sensitive findings.
 
-See [source attribution](NOTICE.md) for credits and scope.
-
 ## Known measurement limit
 
 The voxel distance field can report a nonzero distance at a surface. On the generated
@@ -74,3 +72,8 @@ The voxel distance field can report a nonzero distance at a surface. On the gene
 spacing and 2 mm padding. Grid alignment affects the error. Confirm close fits against
 the triangle surfaces and check the full insertion path. Reproduce the comparison with
 `python -m unittest tests.test_surface_reference`.
+
+## License
+
+p3d is licensed under the [Apache License, Version 2.0](LICENSE).
+See [NOTICE.md](NOTICE.md) for attribution and third-party software notices.

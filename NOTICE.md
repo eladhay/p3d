@@ -1,4 +1,10 @@
-# Source attribution
+# p3d
+
+Copyright 2026 eladhay
+
+p3d is licensed under the [Apache License, Version 2.0](LICENSE).
+
+## Source attribution
 
 p3d was developed by eladhay with AI-assisted contributions using Claude and Codex.
 
@@ -12,5 +18,3 @@ Bambu Studio and OpenSCAD are independent projects. This source tree includes in
 code and build instructions. Obtain external software from its publisher and consult the
 applicable terms before redistributing any build containing that software. Python dependencies
 retain their own notices and licenses.
-
-No separate license grant for p3d is included in this source snapshot.
